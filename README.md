@@ -43,19 +43,36 @@ Built with Hugo static site generator, featuring a custom theme based on [Dot-Or
 - **Styling**: SCSS/Sass with PostCSS and Autoprefixer
 - **Hosting**: GitHub Pages
 - **Deployment**: GitHub Actions (automated on push to main)
-- **Node Version**: v25.1.0
+- **Node Version**: v26 LTS (pinned in [.nvmrc](.nvmrc))
+- **Hugo Version**: v0.171.2 (pinned in the [GitHub Actions workflow](.github/workflows/hugo.yaml))
 
 ## Prerequisites
 
-- [Node.js](https://nodejs.org/) (v25.1.0 or compatible)
-- [Hugo Extended](https://gohugo.io/installation/) (v0.128.0 or compatible) - Install Hugo CLI tools directly on your system
+- [Homebrew](https://brew.sh/) - on Apple Silicon Macs it lives in `/opt/homebrew`
+- [nvm](https://github.com/nvm-sh/nvm) for Node.js
+- [Hugo](https://gohugo.io/installation/) - installed with Homebrew, not npm
+- [Dart Sass](https://sass-lang.com/dart-sass/) - the theme compiles its styles with Dart Sass
+
+Install them:
+
+```bash
+brew install hugo
+brew trust --formula dart-lang/dart/dart   # Sass depends on Dart, from Google's tap
+brew install sass/sass/sass
+nvm install                                # installs the version in .nvmrc
+```
 
 Verify your installations:
 
 ```bash
-node --version   # Should show v25.x.x
-hugo version     # Should show hugo extended v0.128.x or compatible
+node --version   # Should show v26.x.x
+hugo version     # Should show v0.171.2 ... darwin/arm64
+which hugo sass  # Should both be in /opt/homebrew/bin
 ```
+
+### Keeping Hugo versions in step
+
+Your local Hugo comes from Homebrew, but the deployed site is built with the version set in `HUGO_VERSION` in [.github/workflows/hugo.yaml](.github/workflows/hugo.yaml). After `brew upgrade` updates Hugo, check `hugo version` and update `HUGO_VERSION` to match. To hold Hugo at its current version, run `brew pin hugo`.
 
 ## Local Development
 
@@ -93,7 +110,7 @@ Or use Hugo directly:
 hugo server
 ```
 
-The site will be available at `http://localhost:1313/parusso/`
+The site will be available at `http://localhost:1313/`
 
 The development server includes:
 
@@ -218,7 +235,7 @@ The site automatically deploys to GitHub Pages when you push to the `main` branc
 **What happens on push to main**:
 
 1. GitHub Actions checks out the code (including submodules)
-2. Installs Hugo CLI (v0.128.0) and Dart Sass
+2. Installs Hugo CLI (the `HUGO_VERSION` set in the workflow) and Dart Sass
 3. Installs Node.js dependencies
 4. Builds the site with Hugo (minified, production environment)
 5. Uploads the build artifact
@@ -382,7 +399,7 @@ Check Hugo version compatibility:
 hugo version
 ```
 
-Should show Hugo Extended v0.128.0 or compatible.
+It should match `HUGO_VERSION` in the GitHub Actions workflow. If you see `Bad CPU type in executable`, an Intel build of a tool is being used on an Apple Silicon Mac: run `which <tool>` and make sure it points to `/opt/homebrew/bin` or `~/.nvm`, not `/usr/local/bin`.
 
 ### Cache Issues
 
