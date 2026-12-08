@@ -31,6 +31,12 @@
         hyphens: auto;
     }
 
+    // Headings don't auto-hyphenate, so neither should links inside them
+    // (e.g. project titles on the Projects page).
+    :is(h1, h2, h3, h4, h5, h6) a {
+        hyphens: manual;
+    }
+
     // Fixes nested UL spacing - see TOC.
     ul ul {
         margin-top: 12px;
