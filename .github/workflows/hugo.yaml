@@ -52,10 +52,9 @@ jobs:
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
-        run: |
-          hugo \
-            --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+        # baseURL comes from config/production/hugo.yaml (https://outerpress.info/).
+        # Don't pass steps.pages.outputs.base_url: it is http:// unless HTTPS is enforced.
+        run: hugo --minify
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
