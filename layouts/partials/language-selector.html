@@ -1,0 +1,33 @@
+{{- /*
+  Overrides themes/dot-org-hugo-theme/layouts/partials/language-selector.html.
+  The theme uses .Site.Languages, which was removed in Hugo v0.156.0.
+  This version lists languages from the home page's translations instead,
+  which works on both older and newer Hugo.
+*/ -}}
+{{ $homes := .Site.Home.AllTranslations }}
+{{ if gt (len $homes) 1 }}
+<div class="language-selector dropdown">
+    <div class="dropdown-current">
+        <span class="dropdown-arrow"><span class="dropdown-selected">{{ .Site.Language.LanguageName }}</span>
+        </span>
+    </div>
+    <nav class="dropdown-nav">
+        <ul class="dropdown-group">
+            {{ $currentLang := .Site.Language.Lang }}
+            {{ range $homes }}
+            {{ $lang := .Language }}
+            {{ if ne $lang.Lang $currentLang }}
+            {{ $translatedURL := "" }}
+            {{ range $.Page.AllTranslations }}
+            {{ if eq .Lang $lang.Lang }}
+            {{ $translatedURL = .Permalink }}
+            {{ end }}
+            {{ end }}
+            <li><a href="{{ if $translatedURL }}{{ $translatedURL }}{{ else }}/{{ $lang.Lang }}/{{ end }}">{{
+                    $lang.LanguageName }}</a></li>
+            {{ end }}
+            {{ end }}
+        </ul>
+    </nav>
+</div>
+{{ end }}
