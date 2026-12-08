@@ -254,7 +254,7 @@ You can also trigger the workflow manually from the Actions tab in GitHub.
 
 ### Site URL
 
-The site is deployed to: `https://outerpress.github.io/parusso/`
+The site is deployed to: `https://outerpress.info` (custom domain set in the repository's GitHub Pages settings)
 
 ## Theme Notes
 
